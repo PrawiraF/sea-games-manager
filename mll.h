@@ -90,7 +90,7 @@ void showAllCabor(ListCabor LC);
 
 //RELASI
 //spesifikasi (c,f,i,s)
-void insertRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCabor);
+void insertRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCabor, bool tampilPesan = true);
 void deleteRelasi(ListNegara &LN, string kodeNegara, string kodeCabor);
 adrRelasi findRelasi(ListNegara LN, string kodeNegara, string kodeCabor);
 void editRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCaborLama, string kodeCaborBaru);
@@ -106,4 +106,6 @@ void countCaborTiapNegara(ListNegara LN);
 void countNegaraDiCabor(ListNegara LN, string kodeCabor);
 void countCaborTanpaRelasi(ListNegara LN, ListCabor LC);
 
+// DATA DUMMY
+void isiDataAwal(ListNegara &LN, ListCabor &LC);
 #endif 

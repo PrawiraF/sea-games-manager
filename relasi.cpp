@@ -1,12 +1,12 @@
 #include "mll.h"
 
-void insertRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCabor) {
+void insertRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCabor, bool tampilPesan) {
     adrNegara P = findNegara(LN, kodeNegara);
     adrCabor C = findCabor(LC, kodeCabor);
 
     if (P != NULL && C != NULL) {
         if (findRelasi(LN, kodeNegara, kodeCabor) != NULL) {
-            cout << "Gagal: Relasi sudah ada.\n";
+            if (tampilPesan) cout << "Gagal: Relasi sudah ada.\n";
             return;
         }
         adrRelasi R = new ElmRelasi;
@@ -20,15 +20,17 @@ void insertRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCa
             while (Q->next != NULL) Q = Q->next;
             Q->next = R;
         }
-        cout << "Relasi berhasil ditambahkan.\n";
+        if (tampilPesan) cout << "Relasi berhasil ditambahkan.\n";
     } else {
-        cout << "Gagal: Negara atau Cabor tidak ditemukan.\n";
+        if (tampilPesan) cout << "Gagal: Negara atau Cabor tidak ditemukan.\n";
     }
 }
 
 void deleteRelasi(ListNegara &LN, string kodeNegara, string kodeCabor) {
     adrNegara P = findNegara(LN, kodeNegara);
-    if (P == NULL) { cout << "Negara tidak ditemukan.\n"; return; }
+    if (P == NULL) { 
+        cout << "Negara tidak ditemukan.\n"; return; 
+    }
 
     adrRelasi R = P->relasi;
     adrRelasi prec = NULL;
@@ -79,3 +81,4 @@ void editRelasi(ListNegara &LN, ListCabor LC, string kodeNegara, string kodeCabo
     R->cabor = CBaru;
     cout << "Relasi berhasil diubah.\n";
 }
+

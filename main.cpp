@@ -1,29 +1,6 @@
 #include "mll.h"
 #include <limits>
 
-void isiDataAwal(ListNegara &LN, ListCabor &LC) {
-    InfoNegara n[5] = {
-        {"N01", "Indonesia", 91, 111, 131},
-        {"N02", "Thailand", 233, 154, 108},
-        {"N03", "Vietnam", 87, 81, 110},
-        {"N04", "Malaysia", 57, 57, 117},
-        {"N05", "Singapore", 52, 61, 87}
-    };
-    for (int i = 0; i < 5; i++) {
-        insertLastNegara(LN, createElmNegara(n[i]));
-    }
-
-    InfoCabor c[5] = {
-        {"C01", "Renang", 6},
-        {"C02", "Atletik", 5},
-        {"C03", "Sepak Bola", 14},
-        {"C04", "Pencak Silat", 4},
-        {"C05", "Bulu Tangkis", 6}
-    };
-    for (int i = 0; i < 5; i++) {
-        insertLastCabor(LC, createElmCabor(c[i]));
-    }
-}
 // untuk inputan spasi
 string bacaTeks(const string &label) {
     string s;
@@ -128,9 +105,7 @@ void menuCabor(ListNegara &LN, ListCabor &LC) {
     } while (p != 0);
 }
 
-// ==========================================
-// 1. SUB-MENU MODIFIKASI RELASI (c, f, i, s)
-// ==========================================
+//SUB-BAGIAN EDIT RELASI
 void subMenuModifikasi(ListNegara &LN, ListCabor &LC) {
     int p;
     do {
@@ -182,9 +157,7 @@ void subMenuModifikasi(ListNegara &LN, ListCabor &LC) {
     } while (p != 0);
 }
 
-// ==========================================
-// 2. SUB-MENU TAMPILAN (l, m, n, o)
-// ==========================================
+//SUB-MENU TAMPILAN HASIL RELASI
 void subMenuShow(ListNegara &LN, ListCabor &LC) {
     int p;
     do {
@@ -222,9 +195,7 @@ void subMenuShow(ListNegara &LN, ListCabor &LC) {
     } while (p != 0);
 }
 
-// ==========================================
-// 3. SUB-MENU PENGHITUNGAN (p, q, r)
-// ==========================================
+//SUB-MENU PENGHITUNGAN RELASI
 void subMenuCount(ListNegara &LN, ListCabor &LC) {
     int p;
     do {
@@ -254,9 +225,9 @@ void subMenuCount(ListNegara &LN, ListCabor &LC) {
     } while (p != 0);
 }
 
-// ==========================================
+
 // MENU UTAMA RELASI (Memanggil 3 Sub-Menu)
-// ==========================================
+
 void menuRelasi(ListNegara &LN, ListCabor &LC) {
     int p;
     do {
